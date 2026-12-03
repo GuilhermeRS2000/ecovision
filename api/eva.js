@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     }
 
     try {
-
+const inicioTotal = performance.now();
         const {
             regiao = "",
             ocorrencia = "",
@@ -85,10 +85,18 @@ export default async function handler(req, res) {
 
         // NOVO: RECUPERAÇÃO DE CONHECIMENTO (RAG)
 
-        const conhecimento = gerarContextoRAG(
-            pergunta,
-            `${regiao} ${ocorrencia} ${contextoAnterior}`
-        );
+     const inicioRAG = performance.now();
+
+const conhecimento = gerarContextoRAG(
+    pergunta,
+    `${regiao} ${ocorrencia} ${contextoAnterior}`
+);
+
+console.log(
+    "Tempo RAG:",
+    (performance.now() - inicioRAG).toFixed(2),
+    "ms"
+);
 
 
         // NOVO: INSTRUÇÕES ESPECIALIZADAS
@@ -122,7 +130,7 @@ forem relevantes para a pergunta atual.
 
 
         // CONSULTAR O GEMINI
-
+        const inicioGemini = performance.now();
         const resposta = await ai.models.generateContent({
 
             model:
@@ -138,6 +146,17 @@ forem relevantes para a pergunta atual.
             }
 
         });
+        console.log(
+    "Tempo Gemini:",
+    (performance.now() - inicioGemini).toFixed(2),
+    "ms"
+);
+
+console.log(
+    "Tempo total:",
+    (performance.now() - inicioTotal).toFixed(2),
+    "ms"
+);
 
 
         // VALIDAR A RESPOSTA
