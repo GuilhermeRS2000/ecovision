@@ -464,3 +464,32 @@ footer {
         animation: none !important;
     }
 }
+
+
+/* IMAGENS PERSONALIZADAS DO ECOVISION */
+
+.logo-eva {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo-eva img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* AVATAR PERSONALIZADO DA EVA */
+
+.avatar-eva {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar-eva img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
