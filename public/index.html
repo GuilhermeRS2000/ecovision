@@ -1,15 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoVision - EVA</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>ECOVISION</h1>
-    <h2>EVA - Environmental Virtual Assistant</h2>
-    <p>Sistema em desenvolvimento...</p>
+    <main class="container">
+
+        <h1>ECOVISION</h1>
+        <h2>EVA</h2>
+        <p>Environmental Virtual Assistant</p>
+
+        <label for="regiao">Região</label>
+
+        <select id="regiao">
+            <option>Jardim dos Altos</option>
+            <option>Mutinga</option>
+            <option>Parque Viana</option>
+            <option>Califórnia</option>
+            <option>Jardim Belval</option>
+        </select>
+
+        <label for="ocorrencia">Ocorrência ambiental</label>
+
+        <input
+            id="ocorrencia"
+            placeholder="Ex: Descarte irregular de lixo"
+            maxlength="300"
+        >
+
+        <label for="pergunta">Pergunta para EVA</label>
+
+        <textarea
+            id="pergunta"
+            placeholder="Como posso resolver esse problema?"
+            maxlength="1000"
+        ></textarea>
+
+        <button id="consultar">
+            CONSULTAR EVA
+        </button>
+
+        <section id="resposta" aria-live="polite">
+            Aguardando consulta ambiental...
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
