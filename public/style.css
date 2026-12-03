@@ -95,3 +95,93 @@ button:disabled {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+
+/* FORMATAÇÃO DAS RESPOSTAS DA EVA */
+
+#resposta {
+    margin-top: 25px;
+    padding: 25px;
+    background: #0b1c16;
+    border: 1px solid #245448;
+    border-left: 4px solid #00dba0;
+    border-radius: 12px;
+    color: #d5e9e1;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: normal;
+}
+
+#resposta h1,
+#resposta h2,
+#resposta h3 {
+    color: #00dba0;
+    text-align: left;
+    letter-spacing: normal;
+    font-size: 20px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+#resposta p {
+    text-align: left;
+    color: #d5e9e1;
+    margin: 12px 0;
+}
+
+#resposta strong {
+    color: #52e8b5;
+    font-weight: 700;
+}
+
+#resposta ul,
+#resposta ol {
+    padding-left: 25px;
+    margin: 15px 0;
+}
+
+#resposta li {
+    padding-left: 5px;
+    margin-bottom: 10px;
+}
+
+#resposta li::marker {
+    color: #00dba0;
+    font-weight: bold;
+}
+
+#resposta hr {
+    border: none;
+    border-top: 1px solid #245448;
+    margin: 25px 0;
+}
+
+#resposta blockquote {
+    background: #102e25;
+    border-left: 3px solid #00dba0;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 6px;
+}
+
+#resposta a {
+    color: #52e8b5;
+}
+
+#resposta table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+#resposta th,
+#resposta td {
+    padding: 12px;
+    border: 1px solid #245448;
+    text-align: left;
+}
+
+#resposta th {
+    background: #123d30;
+    color: #00dba0;
+}

@@ -40,7 +40,9 @@ async function consultarEVA() {
             throw new Error(dados.erro || "Erro na consulta.");
         }
 
-        resposta.textContent = dados.resposta;
+        resposta.innerHTML = DOMPurify.sanitize(
+    marked.parse(dados.resposta)
+);
 
     } catch (erro) {
 
