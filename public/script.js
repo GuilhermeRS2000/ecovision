@@ -1,26 +1,165 @@
 
+const chat = document.getElementById("chat");
+const perguntaInput = document.getElementById("pergunta");
 const botao = document.getElementById("consultar");
-const resposta = document.getElementById("resposta");
+const limpar = document.getElementById("limpar");
+const regiaoInput = document.getElementById("regiao");
+const ocorrenciaInput = document.getElementById("ocorrencia");
 
-botao.addEventListener("click", consultarEVA);
+// Memória temporária da conversa.
+let historico = [];
+
+let processando = false;
+
+const saudacao =
+    "Olá, agente! 🌿 Sou a **EVA**, sua assistente " +
+    "de inteligência ambiental. Estou pronta para " +
+    "auxiliar nas suas missões do EcoVision. " +
+    "Como posso ajudar você hoje?";
+
+adicionarMensagem("eva", saudacao);
+
+
+// ADICIONAR MENSAGENS
+
+function adicionarMensagem(tipo, texto) {
+
+    const mensagem = document.createElement("div");
+
+    mensagem.className = `mensagem ${tipo}`;
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "mini-avatar";
+
+    avatar.textContent =
+        tipo === "eva" ? "🤖" : "👤";
+
+    const balao = document.createElement("div");
+
+    balao.className = "balao";
+
+    const autor = document.createElement("span");
+
+    autor.className = "autor";
+
+    autor.textContent =
+        tipo === "eva" ? "EVA" : "VOCÊ";
+
+    const conteudo = document.createElement("div");
+
+    conteudo.className = "conteudo";
+
+    if (
+        tipo === "eva" &&
+        window.marked &&
+        window.DOMPurify
+    ) {
+
+        conteudo.innerHTML = DOMPurify.sanitize(
+            marked.parse(texto),
+            {
+                FORBID_TAGS: ["img", "iframe", "form"]
+            }
+        );
+
+    } else {
+
+        conteudo.textContent = texto;
+
+    }
+
+    balao.appendChild(autor);
+    balao.appendChild(conteudo);
+
+    mensagem.appendChild(avatar);
+    mensagem.appendChild(balao);
+
+    chat.appendChild(mensagem);
+
+    rolarChat();
+
+    return mensagem;
+
+}
+
+
+// ROLAGEM AUTOMÁTICA
+
+function rolarChat() {
+
+    chat.scrollTop = chat.scrollHeight;
+
+}
+
+
+// ANIMAÇÃO DE PROCESSAMENTO
+
+function mostrarDigitando() {
+
+    const mensagem = document.createElement("div");
+
+    mensagem.className = "mensagem eva";
+
+    mensagem.innerHTML = `
+        <div class="mini-avatar">🤖</div>
+
+        <div class="balao">
+
+            <span class="autor">EVA</span>
+
+            <div class="digitando"
+                 aria-label="EVA está processando">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </div>
+    `;
+
+    chat.appendChild(mensagem);
+
+    rolarChat();
+
+    return mensagem;
+
+}
+
+
+// ENVIAR PERGUNTA
 
 async function consultarEVA() {
 
-    const regiao = document.getElementById("regiao").value;
-    const ocorrencia = document.getElementById("ocorrencia").value;
-    const pergunta = document.getElementById("pergunta").value;
+    if (processando) return;
 
-    if (!pergunta.trim()) {
-        resposta.textContent = "Digite uma pergunta para a EVA.";
-        return;
-    }
+    const pergunta = perguntaInput.value.trim();
+
+    if (!pergunta) return;
+
+    const regiao = regiaoInput.value;
+
+    const ocorrencia = ocorrenciaInput.value.trim();
+
+    adicionarMensagem("usuario", pergunta);
+
+    perguntaInput.value = "";
+
+    processando = true;
 
     botao.disabled = true;
-    resposta.textContent = "EVA está analisando a ocorrência...";
+    limpar.disabled = true;
+    regiaoInput.disabled = true;
+    ocorrenciaInput.disabled = true;
+
+    const carregamento = mostrarDigitando();
 
     try {
 
         const requisicao = await fetch("/api/eva", {
+
             method: "POST",
 
             headers: {
@@ -28,29 +167,128 @@ async function consultarEVA() {
             },
 
             body: JSON.stringify({
+
                 regiao,
                 ocorrencia,
-                pergunta
+                pergunta,
+                historico
+
             })
+
         });
 
         const dados = await requisicao.json();
 
-        if (!requisicao.ok) {
-            throw new Error(dados.erro || "Erro na consulta.");
+        if (!requisicao.ok || !dados.resposta) {
+
+            throw new Error(
+                dados.erro || "Erro na comunicação."
+            );
+
         }
 
-        resposta.innerHTML = DOMPurify.sanitize(
-    marked.parse(dados.resposta)
-);
+        carregamento.remove();
+
+        adicionarMensagem("eva", dados.resposta);
+
+        // Salva a pergunta na memória.
+
+        historico.push({
+
+            role: "user",
+
+            texto: JSON.stringify({
+                regiao,
+                ocorrencia,
+                pergunta
+            })
+
+        });
+
+        // Salva a resposta da EVA na memória.
+
+        historico.push({
+
+            role: "model",
+
+            texto: dados.resposta
+
+        });
+
+        // Mantém as últimas 20 mensagens.
+
+        historico = historico.slice(-20);
 
     } catch (erro) {
 
-        resposta.textContent =
-            "Erro ao consultar a EVA: " + erro.message;
+        carregamento.remove();
+
+        adicionarMensagem(
+            "eva",
+            "⚠️ Não consegui processar sua mensagem. " +
+            "Tente novamente em alguns instantes."
+        );
+
+        perguntaInput.value = pergunta;
+
+        console.error(erro);
 
     } finally {
 
+        processando = false;
+
         botao.disabled = false;
+        limpar.disabled = false;
+        regiaoInput.disabled = false;
+        ocorrenciaInput.disabled = false;
+
+        perguntaInput.focus();
+
+        rolarChat();
+
     }
+
 }
+
+
+// BOTÃO ENVIAR
+
+botao.addEventListener("click", consultarEVA);
+
+
+// ENVIAR COM ENTER
+
+perguntaInput.addEventListener("keydown", evento => {
+
+    if (
+        evento.key === "Enter" &&
+        !evento.shiftKey &&
+        !evento.isComposing
+    ) {
+
+        evento.preventDefault();
+
+        consultarEVA();
+
+    }
+
+});
+
+
+// INICIAR NOVA CONVERSA
+
+limpar.addEventListener("click", () => {
+
+    if (processando) return;
+
+    historico = [];
+
+    chat.replaceChildren();
+
+    perguntaInput.value = "";
+
+    adicionarMensagem("eva", saudacao);
+
+    perguntaInput.focus();
+
+});

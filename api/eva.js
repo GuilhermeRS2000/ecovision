@@ -5,8 +5,14 @@ import { PROMPT_EVA } from "../config/prompt.js";
 export default async function handler(req, res) {
 
     res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader(
+        "Access-Control-Allow-Methods",
+        "POST, OPTIONS"
+    );
+    res.setHeader(
+        "Access-Control-Allow-Headers",
+        "Content-Type"
+    );
 
     if (req.method === "OPTIONS") {
         return res.status(204).end();
@@ -23,17 +29,19 @@ export default async function handler(req, res) {
         const {
             regiao = "",
             ocorrencia = "",
-            pergunta = ""
+            pergunta = "",
+            historico = []
         } = req.body || {};
 
         if (
-            typeof regiao !== "string" ||
-            typeof ocorrencia !== "string" ||
             typeof pergunta !== "string" ||
             !pergunta.trim() ||
             pergunta.length > 1000 ||
+            typeof regiao !== "string" ||
             regiao.length > 100 ||
-            ocorrencia.length > 300
+            typeof ocorrencia !== "string" ||
+            ocorrencia.length > 300 ||
+            !Array.isArray(historico)
         ) {
             return res.status(400).json({
                 erro: "Informações inválidas."
@@ -44,20 +52,47 @@ export default async function handler(req, res) {
             apiKey: process.env.GEMINI_API_KEY
         });
 
-        const resposta = await ai.models.generateContent({
-            model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+        // Limita o histórico às últimas 20 mensagens.
+        const mensagens = historico
+            .slice(-20)
+            .filter(mensagem =>
+                mensagem &&
+                ["user", "model"].includes(mensagem.role) &&
+                typeof mensagem.texto === "string"
+            )
+            .map(mensagem => ({
+                role: mensagem.role,
+                parts: [{
+                    text: mensagem.texto.slice(0, 6000)
+                }]
+            }));
 
-            contents: JSON.stringify({
-                regiao,
-                ocorrencia,
-                pergunta
-            }),
+        // Adiciona a pergunta atual.
+        mensagens.push({
+            role: "user",
+            parts: [{
+                text: JSON.stringify({
+                    regiao,
+                    ocorrencia,
+                    pergunta
+                })
+            }]
+        });
+
+        const resposta = await ai.models.generateContent({
+
+            model:
+                process.env.GEMINI_MODEL ||
+                "gemini-2.5-flash",
+
+            contents: mensagens,
 
             config: {
                 systemInstruction: PROMPT_EVA,
-                temperature: 0.4,
+                temperature: 0.6,
                 maxOutputTokens: 2048
             }
+
         });
 
         if (!resposta.text) {
@@ -77,5 +112,6 @@ export default async function handler(req, res) {
             sucesso: false,
             erro: "Não foi possível consultar a EVA."
         });
+
     }
 }
