@@ -1,0 +1,23 @@
+
+[
+  {
+    "id": "ODS001",
+    "titulo": "Agenda 2030 e Objetivos de Desenvolvimento Sustentável",
+    "palavrasChave": [
+      "ods", "onu", "agenda 2030",
+      "objetivos de desenvolvimento sustentável"
+    ],
+    "conteudo": "A Agenda 2030 foi adotada em 2015 pelos Estados-membros das Nações Unidas. É composta por 17 Objetivos de Desenvolvimento Sustentável e 169 metas.",
+    "ods": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  },
+  {
+    "id": "ODS002",
+    "titulo": "Os 17 Objetivos de Desenvolvimento Sustentável",
+    "palavrasChave": [
+      "ods", "17 objetivos", "objetivos globais",
+      "agenda 2030", "metas da onu"
+    ],
+    "conteudo": "ODS 1: Erradicação da pobreza. ODS 2: Fome zero e agricultura sustentável. ODS 3: Saúde e bem-estar. ODS 4: Educação de qualidade. ODS 5: Igualdade de gênero. ODS 6: Água potável e saneamento. ODS 7: Energia limpa e acessível. ODS 8: Trabalho decente e crescimento econômico. ODS 9: Indústria, inovação e infraestrutura. ODS 10: Redução das desigualdades. ODS 11: Cidades e comunidades sustentáveis. ODS 12: Consumo e produção responsáveis. ODS 13: Ação contra a mudança global do clima. ODS 14: Vida na água. ODS 15: Vida terrestre. ODS 16: Paz, justiça e instituições eficazes. ODS 17: Parcerias e meios de implementação.",
+    "ods": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  }
+]

@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": "BIO001",
+    "titulo": "Biodiversidade",
+    "palavrasChave": [
+      "biodiversidade", "animais", "plantas",
+      "fauna", "flora", "espécies", "ecossistema"
+    ],
+    "conteudo": "Biodiversidade é a variedade de organismos vivos, incluindo a diversidade genética, de espécies e de ecossistemas. Sua conservação é fundamental para o funcionamento dos processos ecológicos.",
+    "ods": [14, 15]
+  },
+  {
+    "id": "BIO002",
+    "titulo": "Desmatamento",
+    "palavrasChave": [
+      "desmatamento", "árvores", "floresta",
+      "vegetação", "habitat", "mata"
+    ],
+    "conteudo": "O desmatamento pode provocar perda de habitats, redução da biodiversidade, erosão do solo, alterações no ciclo da água e aumento das emissões de gases de efeito estufa.",
+    "ods": [6, 13, 15]
+  },
+  {
+    "id": "BIO003",
+    "titulo": "Preservação da fauna",
+    "palavrasChave": [
+      "animal silvestre", "animais silvestres",
+      "extinção", "tráfico de animais", "resgate"
+    ],
+    "conteudo": "A preservação da fauna envolve proteção dos habitats, combate ao tráfico de animais e redução de impactos humanos. Animais silvestres feridos ou em risco devem ser atendidos por profissionais e órgãos competentes.",
+    "ods": [15]
+  },
+  {
+    "id": "BIO004",
+    "titulo": "Arborização urbana",
+    "palavrasChave": [
+      "arborização", "árvores", "sombra",
+      "ilha de calor", "áreas verdes"
+    ],
+    "conteudo": "A arborização urbana pode contribuir para o conforto térmico, a infiltração de água no solo, a biodiversidade e a qualidade de vida. O plantio deve considerar espécies adequadas e infraestrutura urbana.",
+    "ods": [11, 13, 15]
+  }
+]

@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": "SUST001",
+    "titulo": "Desenvolvimento sustentável",
+    "palavrasChave": [
+      "sustentabilidade", "desenvolvimento sustentável",
+      "meio ambiente", "futuro", "sociedade"
+    ],
+    "conteudo": "O desenvolvimento sustentável busca atender às necessidades do presente sem comprometer a capacidade das futuras gerações de atender às suas próprias necessidades. Considera aspectos ambientais, sociais e econômicos.",
+    "ods": [8, 11, 12, 13]
+  },
+  {
+    "id": "SUST002",
+    "titulo": "Consumo responsável",
+    "palavrasChave": [
+      "consumo", "consumismo", "desperdício",
+      "compras", "consumo consciente"
+    ],
+    "conteudo": "O consumo responsável envolve avaliar a necessidade de comprar, a durabilidade dos produtos, a origem dos materiais e os impactos ambientais associados à produção e ao descarte.",
+    "ods": [12]
+  },
+  {
+    "id": "SUST003",
+    "titulo": "Cidades sustentáveis",
+    "palavrasChave": [
+      "cidade", "urbanização", "mobilidade",
+      "transporte", "áreas verdes", "cidade sustentável"
+    ],
+    "conteudo": "Cidades sustentáveis promovem mobilidade eficiente, saneamento básico, áreas verdes, gestão adequada de resíduos, inclusão social e planejamento urbano que reduza riscos ambientais.",
+    "ods": [9, 11, 13]
+  },
+  {
+    "id": "SUST004",
+    "titulo": "Educação ambiental",
+    "palavrasChave": [
+      "educação ambiental", "escola", "conscientização",
+      "professores", "alunos", "preservação"
+    ],
+    "conteudo": "A educação ambiental desenvolve conhecimentos, valores e atitudes que incentivam a participação individual e coletiva na conservação do meio ambiente e na construção de sociedades sustentáveis.",
+    "ods": [4, 12, 13]
+  }
+]

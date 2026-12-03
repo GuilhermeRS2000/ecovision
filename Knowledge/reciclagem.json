@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": "REC001",
+    "titulo": "Coleta seletiva",
+    "palavrasChave": [
+      "lixo", "resíduos", "coleta seletiva",
+      "reciclagem", "descarte", "lixeira"
+    ],
+    "conteudo": "A coleta seletiva consiste na separação de resíduos conforme suas características, facilitando a reutilização, a reciclagem e a destinação adequada. As regras de coleta podem variar conforme o município.",
+    "ods": [11, 12]
+  },
+  {
+    "id": "REC002",
+    "titulo": "Reduzir, reutilizar e reciclar",
+    "palavrasChave": [
+      "3rs", "reduzir", "reutilizar", "reciclar",
+      "resíduos sólidos"
+    ],
+    "conteudo": "Os três Rs representam estratégias de redução do impacto ambiental. Reduzir significa evitar o consumo desnecessário; reutilizar significa prolongar a vida útil dos produtos; reciclar significa transformar resíduos em novos materiais.",
+    "ods": [12]
+  },
+  {
+    "id": "REC003",
+    "titulo": "Lixo eletrônico",
+    "palavrasChave": [
+      "eletrônico", "computador", "celular",
+      "bateria", "pilha", "lixo eletrônico"
+    ],
+    "conteudo": "Resíduos eletrônicos podem conter materiais recicláveis e substâncias potencialmente perigosas. Devem ser encaminhados a pontos de coleta especializados ou sistemas de logística reversa.",
+    "ods": [3, 11, 12]
+  },
+  {
+    "id": "REC004",
+    "titulo": "Compostagem",
+    "palavrasChave": [
+      "compostagem", "lixo orgânico", "alimentos",
+      "adubo", "resíduos orgânicos"
+    ],
+    "conteudo": "A compostagem é a decomposição controlada de resíduos orgânicos por organismos decompositores, produzindo material que pode contribuir para a fertilidade do solo quando adequadamente preparado.",
+    "ods": [12, 13, 15]
+  }
+]

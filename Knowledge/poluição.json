@@ -1,0 +1,44 @@
+
+[
+  {
+    "id": "POL001",
+    "titulo": "Poluição atmosférica",
+    "palavrasChave": [
+      "poluição do ar", "fumaça", "indústria",
+      "gases", "atmosfera", "qualidade do ar"
+    ],
+    "conteudo": "A poluição atmosférica envolve a presença de poluentes no ar em concentrações capazes de causar efeitos prejudiciais. Pode estar associada a veículos, atividades industriais, queimadas e outras fontes.",
+    "ods": [3, 11, 13]
+  },
+  {
+    "id": "POL002",
+    "titulo": "Vazamentos químicos",
+    "palavrasChave": [
+      "vazamento químico", "gases tóxicos",
+      "contaminação química", "produto químico",
+      "emergência ambiental"
+    ],
+    "conteudo": "Vazamentos químicos podem causar intoxicação e contaminação ambiental. Pessoas não capacitadas devem afastar-se da área de risco, evitar contato com substâncias desconhecidas e acionar os serviços de emergência. A contenção deve ser realizada por equipes especializadas.",
+    "ods": [3, 6, 11, 12, 15]
+  },
+  {
+    "id": "POL003",
+    "titulo": "Mudanças climáticas",
+    "palavrasChave": [
+      "clima", "aquecimento global",
+      "mudanças climáticas", "efeito estufa", "carbono"
+    ],
+    "conteudo": "As mudanças climáticas atuais são impulsionadas principalmente pelas emissões humanas de gases de efeito estufa. Seus impactos incluem aumento das temperaturas, alterações nas chuvas, elevação do nível do mar e mudanças na frequência ou intensidade de determinados eventos extremos.",
+    "ods": [7, 11, 13]
+  },
+  {
+    "id": "POL004",
+    "titulo": "Contaminação do solo",
+    "palavrasChave": [
+      "solo", "terra contaminada", "agrotóxicos",
+      "poluição do solo", "contaminação"
+    ],
+    "conteudo": "A contaminação do solo pode resultar do descarte inadequado de resíduos, vazamentos industriais e outras atividades. A investigação e a recuperação de áreas contaminadas exigem avaliação técnica especializada.",
+    "ods": [3, 6, 12, 15]
+  }
+]

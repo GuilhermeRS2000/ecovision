@@ -1,0 +1,44 @@
+
+[
+  {
+    "id": "ECO001",
+    "titulo": "Projeto EcoVision",
+    "palavrasChave": [
+      "ecovision", "projeto", "jogo", "wit",
+      "objetivo do jogo", "competição"
+    ],
+    "conteudo": "O EcoVision é um projeto educacional do Núcleo WIT que integra jogos digitais, inteligência artificial e comunicação digital. O jogador assume o papel de um agente ambiental que investiga e soluciona ocorrências ambientais simuladas.",
+    "ods": [4, 9, 11, 12, 13]
+  },
+  {
+    "id": "ECO002",
+    "titulo": "Identidade da EVA",
+    "palavrasChave": [
+      "eva", "quem é você", "assistente",
+      "inteligência artificial", "gemini"
+    ],
+    "conteudo": "EVA significa Environmental Virtual Assistant. É a assistente de inteligência artificial do EcoVision, desenvolvida para orientar os jogadores, explicar problemas ambientais, sugerir soluções seguras e relacionar conhecimentos aos Objetivos de Desenvolvimento Sustentável. Utiliza o Google Gemini como modelo de linguagem.",
+    "ods": [4, 9]
+  },
+  {
+    "id": "ECO003",
+    "titulo": "Regiões do EcoVision",
+    "palavrasChave": [
+      "barueri", "regiões", "jardim dos altos",
+      "mutinga", "parque viana", "califórnia",
+      "jardim belval", "mapa"
+    ],
+    "conteudo": "O jogo apresenta cinco regiões inspiradas no município de Barueri: Jardim dos Altos, Mutinga, Parque Viana, Califórnia e Jardim Belval. As ocorrências ambientais do jogo são fictícias e não representam diagnósticos reais dessas localidades.",
+    "ods": [11]
+  },
+  {
+    "id": "ECO004",
+    "titulo": "Função do agente ambiental",
+    "palavrasChave": [
+      "agente", "jogador", "missão",
+      "pontuação", "objetivo", "jogar"
+    ],
+    "conteudo": "O agente ambiental explora os cenários do EcoVision, identifica ocorrências e realiza ações previstas pelas mecânicas do jogo. A EVA oferece orientações educativas, mas não controla a pontuação, não executa ações e não determina a conclusão das missões.",
+    "ods": [4, 11, 12, 13]
+  }
+]

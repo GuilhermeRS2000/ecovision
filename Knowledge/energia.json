@@ -1,0 +1,33 @@
+
+[
+  {
+    "id": "ENE001",
+    "titulo": "Energias renováveis",
+    "palavrasChave": [
+      "energia", "renovável", "energia limpa",
+      "solar", "eólica", "hidrelétrica"
+    ],
+    "conteudo": "Fontes renováveis utilizam recursos que se renovam naturalmente, como a radiação solar, o vento e os fluxos de água. Apesar de seus benefícios, todas as formas de geração de energia apresentam impactos ambientais que devem ser avaliados.",
+    "ods": [7, 13]
+  },
+  {
+    "id": "ENE002",
+    "titulo": "Eficiência energética",
+    "palavrasChave": [
+      "economia de energia", "eletricidade",
+      "consumo energético", "eficiência", "desperdício"
+    ],
+    "conteudo": "Eficiência energética significa realizar uma atividade utilizando menos energia sem comprometer sua finalidade. Exemplos incluem iluminação LED, equipamentos eficientes e aproveitamento da iluminação natural.",
+    "ods": [7, 12, 13]
+  },
+  {
+    "id": "ENE003",
+    "titulo": "Combustíveis fósseis",
+    "palavrasChave": [
+      "petróleo", "carvão", "gasolina",
+      "combustível", "gás natural", "emissões"
+    ],
+    "conteudo": "Combustíveis fósseis são recursos não renováveis em escalas de tempo humanas. Sua combustão libera gases de efeito estufa e pode produzir poluentes prejudiciais à saúde e ao meio ambiente.",
+    "ods": [3, 7, 13]
+  }
+]

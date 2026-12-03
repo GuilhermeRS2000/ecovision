@@ -1,6 +1,7 @@
 
 import { GoogleGenAI } from "@google/genai";
 import { PROMPT_EVA } from "../config/prompt.js";
+import { gerarContextoRAG } from "../services/rag.js";
 
 export default async function handler(req, res) {
 
@@ -48,11 +49,16 @@ export default async function handler(req, res) {
             });
         }
 
+
+        // INICIALIZAÇÃO DO GEMINI
+
         const ai = new GoogleGenAI({
             apiKey: process.env.GEMINI_API_KEY
         });
 
-        // Limita o histórico às últimas 20 mensagens.
+
+        // MEMÓRIA CONVERSACIONAL
+
         const mensagens = historico
             .slice(-20)
             .filter(mensagem =>
@@ -67,7 +73,42 @@ export default async function handler(req, res) {
                 }]
             }));
 
-        // Adiciona a pergunta atual.
+
+        // NOVO: CONTEXTO PARA A BUSCA
+
+        const contextoAnterior = mensagens
+            .slice(-4)
+            .map(mensagem => mensagem.parts[0].text)
+            .join(" ")
+            .slice(-4000);
+
+
+        // NOVO: RECUPERAÇÃO DE CONHECIMENTO (RAG)
+
+        const conhecimento = gerarContextoRAG(
+            pergunta,
+            `${regiao} ${ocorrencia} ${contextoAnterior}`
+        );
+
+
+        // NOVO: INSTRUÇÕES ESPECIALIZADAS
+
+        const instrucaoCompleta = `
+
+${PROMPT_EVA}
+
+BASE DE CONHECIMENTO RECUPERADA:
+
+${conhecimento || "Nenhum registro específico encontrado."}
+
+Utilize os registros acima somente quando
+forem relevantes para a pergunta atual.
+
+        `;
+
+
+        // ADICIONAR A PERGUNTA ATUAL
+
         mensagens.push({
             role: "user",
             parts: [{
@@ -79,6 +120,9 @@ export default async function handler(req, res) {
             }]
         });
 
+
+        // CONSULTAR O GEMINI
+
         const resposta = await ai.models.generateContent({
 
             model:
@@ -88,16 +132,22 @@ export default async function handler(req, res) {
             contents: mensagens,
 
             config: {
-                systemInstruction: PROMPT_EVA,
+                systemInstruction: instrucaoCompleta,
                 temperature: 0.6,
                 maxOutputTokens: 2048
             }
 
         });
 
+
+        // VALIDAR A RESPOSTA
+
         if (!resposta.text) {
             throw new Error("Resposta vazia do Gemini.");
         }
+
+
+        // RETORNAR A RESPOSTA
 
         return res.status(200).json({
             sucesso: true,
