@@ -28,12 +28,25 @@ function adicionarMensagem(tipo, texto) {
 
     mensagem.className = `mensagem ${tipo}`;
 
-    const avatar = document.createElement("div");
+const avatar = document.createElement("div");
 
-    avatar.className = "mini-avatar";
+avatar.className = "mini-avatar";
 
-    avatar.textContent =
-        tipo === "eva" ? "🤖" : "👤";
+if (tipo === "eva") {
+
+    const imagem = document.createElement("img");
+
+    imagem.src = "/assets/icone-eva.png";
+    imagem.alt = "EVA";
+    imagem.className = "icone-chat-eva";
+
+    avatar.appendChild(imagem);
+
+} else {
+
+    avatar.textContent = "👤";
+
+}
 
     const balao = document.createElement("div");
 
@@ -102,7 +115,11 @@ function mostrarDigitando() {
     mensagem.className = "mensagem eva";
 
     mensagem.innerHTML = `
-        <div class="mini-avatar">🤖</div>
+        <div class="mini-avatar">
+    <img src="/assets/icone-eva.png"
+         class="icone-chat-eva"
+         alt="EVA">
+</div>
 
         <div class="balao">
 

@@ -493,3 +493,18 @@ footer {
     object-fit: contain;
     display: block;
 }
+
+/* AVATAR DA EVA NO CHAT */
+
+.mini-avatar {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.icone-chat-eva {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
