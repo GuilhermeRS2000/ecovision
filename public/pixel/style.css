@@ -1166,3 +1166,42 @@ footer {
     }
 
 }
+
+/* =========================================
+   CURSOR DE DIÁLOGO RPG
+========================================= */
+
+.escrevendo::after {
+
+    content: "▌";
+
+    display: inline-block;
+
+    margin-left: 4px;
+
+    color: #7affb4;
+
+    animation: cursorDialogo
+        0.7s steps(2) infinite;
+
+}
+
+@keyframes cursorDialogo {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .escrevendo::after {
+        animation: none;
+    }
+
+}

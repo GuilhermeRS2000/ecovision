@@ -29,6 +29,106 @@ const saudacao =
 adicionarMensagem("eva", saudacao);
 
 
+/* =========================================
+   EFEITO MÁQUINA DE ESCREVER
+   EVA PIXEL EDITION
+========================================= */
+
+function animarTexto(elemento) {
+
+    const velocidade = 12;
+
+    const walker = document.createTreeWalker(
+        elemento,
+        NodeFilter.SHOW_TEXT
+    );
+
+    const partes = [];
+
+    while (walker.nextNode()) {
+
+        const no = walker.currentNode;
+
+        partes.push({
+            no: no,
+            texto: no.textContent
+        });
+
+    }
+
+    const reduzirMovimento = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduzirMovimento) return;
+
+    partes.forEach(parte => {
+
+        parte.no.textContent = "";
+
+    });
+
+    let indiceParte = 0;
+    let indiceLetra = 0;
+
+    function finalizar() {
+
+        partes.forEach(parte => {
+
+            parte.no.textContent = parte.texto;
+
+        });
+
+        elemento.classList.remove("escrevendo");
+
+        rolarChat();
+
+    }
+
+    elemento.classList.add("escrevendo");
+
+    function escrever() {
+
+        // Interrompe se a conversa foi apagada.
+
+        if (!elemento.isConnected) return;
+
+        if (indiceParte >= partes.length) {
+
+            finalizar();
+
+            return;
+
+        }
+
+        const parte = partes[indiceParte];
+
+        // Exibe até três caracteres por etapa.
+
+        indiceLetra += 3;
+
+        parte.no.textContent =
+            parte.texto.slice(0, indiceLetra);
+
+        if (indiceLetra >= parte.texto.length) {
+
+            indiceParte++;
+
+            indiceLetra = 0;
+
+        }
+
+        rolarChat();
+
+        setTimeout(escrever, velocidade);
+
+    }
+
+    escrever();
+
+}
+
+
 // ADICIONAR MENSAGENS
 
 function adicionarMensagem(tipo, texto) {
@@ -97,11 +197,19 @@ if (tipo === "eva") {
     mensagem.appendChild(avatar);
     mensagem.appendChild(balao);
 
-    chat.appendChild(mensagem);
+chat.appendChild(mensagem);
 
-    rolarChat();
+// Animação exclusiva da Pixel Edition.
 
-    return mensagem;
+if (modoPixel && tipo === "eva") {
+
+    animarTexto(conteudo);
+
+}
+
+rolarChat();
+
+return mensagem;
 
 }
 
@@ -125,9 +233,9 @@ function mostrarDigitando() {
 
     mensagem.innerHTML = `
         <div class="mini-avatar">
-    <img src="/assets/icone-eva.png"
-         class="icone-chat-eva"
-         alt="EVA">
+    <img src="${avatarChatEVA}"
+     class="icone-chat-eva"
+     alt="EVA">
 </div>
 
         <div class="balao">
