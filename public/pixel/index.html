@@ -9,9 +9,9 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>EcoVision | EVA Intelligence</title>
+    <title>EcoVision | EVA Pixel Edition</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
 
 </head>
 
@@ -19,16 +19,20 @@
 
     <main class="app">
 
+        <!-- CABEÇALHO DO SISTEMA -->
+
         <header class="cabecalho">
 
             <div class="identidade">
 
-                <div class="logo-eva"> <img src="assets/logo-ecovision.png" alt="Logo EcoVision">
-</div>
+                <div class="logo-eva">
+                    <img src="assets/logo-pixel.png"
+                         alt="Logo EcoVision">
+                </div>
 
                 <div>
                     <h1>ECOVISION</h1>
-                    <span>ENVIRONMENTAL INTELLIGENCE ASSISTENT</span>
+                    <span>ENVIRONMENTAL INTELLIGENCE SYSTEM</span>
                 </div>
 
             </div>
@@ -40,26 +44,67 @@
 
         </header>
 
+        <div class="sistema">
+            <span>▣ SISTEMA OPERACIONAL EVA</span>
+            <span>V.2.1 // PIXEL EDITION</span>
+        </div>
+
+        <!-- PERFIL DA EVA -->
+
         <section class="perfil">
 
-            <div class="avatar-eva"> <img src="assets/avatar-eva.png"  alt="Avatar da EVA"> </div>
+            <div class="avatar-eva">
 
-            <div>
-                <h2>EVA</h2>
+                <img src="assets/avatar-eva-pixel.png"
+                     alt="Avatar da EVA">
+
+            </div>
+
+            <div class="perfil-info">
+
+                <span class="identificador">
+                    [ UNIDADE DE SUPORTE ]
+                </span>
+
+                <h2>EVA<span class="cursor">_</span></h2>
+
                 <p>Environmental Virtual Assistant</p>
+
                 <small>
                     Sua parceira em inteligência ambiental.
                 </small>
+
+                <div class="sinal">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
             </div>
 
         </section>
+
+        <!-- CONTEXTO DA MISSÃO -->
+
+        <div class="titulo-secao">
+            ▣ REGISTRO DA MISSÃO
+        </div>
 
         <section class="contexto">
 
             <div class="campo">
 
                 <label for="regiao">
-                    📍 Região monitorada
+                    [ 01 — REGIÃO MONITORADA ]
                 </label>
 
                 <select id="regiao">
@@ -77,12 +122,12 @@
             <div class="campo">
 
                 <label for="ocorrencia">
-                    🌎 Ocorrência ambiental
+                    [ 02 — OCORRÊNCIA AMBIENTAL ]
                 </label>
 
                 <input
                     id="ocorrencia"
-                    placeholder="Descreva a ocorrência..."
+                    placeholder="Registrar ocorrência..."
                     maxlength="300"
                 >
 
@@ -90,9 +135,11 @@
 
         </section>
 
+        <!-- CANAL DE COMUNICAÇÃO -->
+
         <div class="barra-chat">
 
-            <span>INTELIGÊNCIA AMBIENTAL</span>
+            <span>▣ CANAL DE COMUNICAÇÃO</span>
 
             <button id="limpar" type="button">
                 + Nova conversa
@@ -106,30 +153,38 @@
             aria-live="polite"
         ></section>
 
+        <!-- ENTRADA DE MENSAGENS -->
+
         <section class="entrada">
 
             <textarea
                 id="pergunta"
-                placeholder="Converse com a EVA..."
+                placeholder="Digite sua mensagem_"
                 maxlength="1000"
                 rows="2"
                 aria-label="Mensagem para EVA"
             ></textarea>
 
             <button id="consultar" type="button">
-                Enviar ➤
+                ENVIAR ▸
             </button>
 
         </section>
 
         <div class="dica">
-            Enter para enviar • Shift + Enter para nova linha
+            [ ENTER ] Enviar • [ SHIFT + ENTER ] Nova linha
         </div>
 
+        <!-- RODAPÉ -->
+
         <footer>
-            ECOVISION © 2026 |
-            EVA Intelligence |
-            Powered by EcoVision Team 
+
+            <span>ECOVISION © 2026</span>
+
+            <span>EVA PIXEL EDITION</span>
+
+            <span>POWERED BY ECOVISION TEAM</span>
+
         </footer>
 
     </main>
@@ -138,7 +193,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 
-    <script src="script.js"></script>
+    <script src="../script.js"></script>
 
 </body>
 

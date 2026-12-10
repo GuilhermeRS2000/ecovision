@@ -9,6 +9,15 @@ const ocorrenciaInput = document.getElementById("ocorrencia");
 // Memória temporária da conversa.
 let historico = [];
 
+// Identificar a versão da interface
+
+const modoPixel =
+    window.location.pathname.startsWith("/pixel/");
+
+const avatarChatEVA = modoPixel
+    ? "/pixel/assets/icone-eva-pixel.png"
+    : "/assets/icone-eva.png";
+
 let processando = false;
 
 const saudacao =
@@ -36,7 +45,7 @@ if (tipo === "eva") {
 
     const imagem = document.createElement("img");
 
-    imagem.src = "/assets/icone-eva.png";
+    imagem.src = avatarChatEVA;
     imagem.alt = "EVA";
     imagem.className = "icone-chat-eva";
 
