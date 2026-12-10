@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EcoVision | EVA Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="cabecalho">
+
+            <div class="identidade">
+
+                <div class="logo-eva"> <img src="assets/logo-ecovision.png" alt="Logo EcoVision">
+</div>
+
+                <div>
+                    <h1>ECOVISION</h1>
+                    <span>ENVIRONMENTAL INTELLIGENCE ASSISTENT</span>
+                </div>
+
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                EVA ONLINE
+            </div>
+
+        </header>
+
+        <section class="perfil">
+
+            <div class="avatar-eva"> <img src="assets/avatar-eva.png"  alt="Avatar da EVA"> </div>
+
+            <div>
+                <h2>EVA</h2>
+                <p>Environmental Virtual Assistant</p>
+                <small>
+                    Sua parceira em inteligência ambiental.
+                </small>
+            </div>
+
+        </section>
+
+        <section class="contexto">
+
+            <div class="campo">
+
+                <label for="regiao">
+                    📍 Região monitorada
+                </label>
+
+                <select id="regiao">
+
+                    <option>Jardim dos Altos</option>
+                    <option>Mutinga</option>
+                    <option>Parque Viana</option>
+                    <option>Califórnia</option>
+                    <option>Jardim Belval</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="ocorrencia">
+                    🌎 Ocorrência ambiental
+                </label>
+
+                <input
+                    id="ocorrencia"
+                    placeholder="Descreva a ocorrência..."
+                    maxlength="300"
+                >
+
+            </div>
+
+        </section>
+
+        <div class="barra-chat">
+
+            <span>INTELIGÊNCIA AMBIENTAL</span>
+
+            <button id="limpar" type="button">
+                + Nova conversa
+            </button>
+
+        </div>
+
+        <section
+            id="chat"
+            role="log"
+            aria-live="polite"
+        ></section>
+
+        <section class="entrada">
+
+            <textarea
+                id="pergunta"
+                placeholder="Converse com a EVA..."
+                maxlength="1000"
+                rows="2"
+                aria-label="Mensagem para EVA"
+            ></textarea>
+
+            <button id="consultar" type="button">
+                Enviar ➤
+            </button>
+
+        </section>
+
+        <div class="dica">
+            Enter para enviar • Shift + Enter para nova linha
+        </div>
+
+        <footer>
+            ECOVISION © 2026 |
+            EVA Intelligence |
+            Powered by EcoVision Team 
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

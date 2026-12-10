@@ -1,0 +1,74 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+    --pixel-bg: #071610;
+    --pixel-panel: #10281c;
+    --pixel-border: #38785a;
+    --pixel-accent: #00d9a0;
+    --pixel-text: #d0f6db;
+    --pixel-muted: #74b98d;
+
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-terminal: 'VT323', monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--pixel-bg);
+    color: var(--pixel-text);
+    font-family: var(--font-terminal);
+    margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    border-radius: 0;
+}
+
+button {
+    font-family: var(--font-terminal);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+h1,
+h2 {
+    font-family: var(--font-pixel);
+    line-height: 1.8;
+}
+
+img {
+    image-rendering: pixelated;
+}
+
+::selection {
+    background: var(--pixel-accent);
+    color: var(--pixel-bg);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--pixel-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--pixel-border);
+    border: 2px solid var(--pixel-bg);
+}
