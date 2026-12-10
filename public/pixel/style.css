@@ -895,11 +895,11 @@ footer {
 
 .conteudo {
 
-    font-family: Arial, sans-serif;
+    font-family: 'VT323', monospace;
 
-    font-size: 15px;
+    font-size: 23px;
 
-    line-height: 1.8;
+    line-height: 1.4;
 
     overflow-wrap: anywhere;
 
@@ -1202,6 +1202,57 @@ footer {
 
     .escrevendo::after {
         animation: none;
+    }
+
+}
+
+/* =========================================
+   PADRONIZAÇÃO DAS FONTES - PIXEL EDITION
+========================================= */
+
+#chat,
+#chat > .mensagem,
+#chat .balao,
+#chat .conteudo,
+#chat .conteudo * {
+
+    font-family: 'VT323', monospace;
+
+}
+
+#chat .conteudo {
+
+    font-size: 23px;
+    line-height: 1.4;
+
+}
+
+#chat .autor {
+
+    font-family: 'VT323', monospace;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+/* Adaptação para telas menores */
+
+@media (max-width: 700px) {
+
+    #chat .conteudo {
+
+        font-size: 20px;
+
+    }
+
+    #chat .autor {
+
+        font-size: 21px;
+
     }
 
 }
